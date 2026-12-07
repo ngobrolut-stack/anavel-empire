@@ -1197,8 +1197,7 @@ function checkout(){
 }
 
 async function submitOrder(){
-  const waWindow = window.open("about:blank", "_blank");
-
+ 
   const name=document.getElementById("buyerName").value.trim();
   const nim=document.getElementById("buyerNim").value.trim();
   const phone=document.getElementById("buyerPhone").value.trim();
@@ -1300,12 +1299,7 @@ message+="Tolong cek ongkir ke daerah saya berapa dan metode pembayarannya bagai
  const waUrl = "https://wa.me/"+WHATSAPP+
   "?text="+encodeURIComponent(message);
 
-if(waWindow && !waWindow.closed){
-  waWindow.location.href = waUrl;
-}else{
-  window.location.href = waUrl;
-
-}
+window.location.href = waUrl;
 }
  function showSizeChart(){
 document.getElementById("sizeChartModal").style.display="block";
