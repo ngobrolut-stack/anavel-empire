@@ -1255,16 +1255,19 @@ if(perluKTM){
     return;
   }
 
-  const {data:urlData,error:urlError}=await db.storage
-    .from("file-ktm-anavel")
-    .createSignedUrl(filePath,604800);
+ const {data:linkData,error:linkError}=await db.functions
+  .invoke("ektm-link",{
+    body:{filePath:filePath}
+  });
 
-  if(urlError){
-    alert("Gagal membuat link e-KTM.");
-    return;
-  }
+if(linkError || !linkData || !linkData.token){
+  alert("Gagal membuat link e-KTM.");
+  return;
+}
 
-  ktmLink=urlData.signedUrl;
+ktmLink=
+  "https://ngobrolut-stack.github.io/anavel-empire/ektm/?token="
+  +linkData.token;
 }
  let total=0;
  let message="HALO ANAVEL EMPIRE, SAYA INGIN MEMESAN:\n\n";
