@@ -2,11 +2,31 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>E-KTM ANAVEL EMPIRE</title>
 </head>
 <body>
   <h2>ANAVEL EMPIRE</h2>
-  <p>Halaman akses E-KTM sedang disiapkan.</p>
+  <p id="status">Mengamankan akses dokumen E-KTM...</p>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const token = params.get("token");
+
+    const status = document.getElementById("status");
+
+    if (!token || !/^[a-f0-9]{32}$/i.test(token)) {
+      status.textContent = "Tautan E-KTM tidak valid.";
+    } else {
+      status.textContent = "Membuka dokumen E-KTM...";
+
+      const functionUrl =
+        "https://tqvzxaywnnzftqsmcuxk.supabase.co/functions/v1/ektm-link";
+
+      location.replace(
+        functionUrl + "?token=" + encodeURIComponent(token)
+      );
+    }
+  </script>
 </body>
 </html>
